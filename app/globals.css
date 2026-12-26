@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VESTORA — Design tokens
+   Direction artistique : Premium Fintech / Luxury Minimalism
+   Noir profond · Anthracite · Doré discret · Blanc · Gris
+   ============================================================ */
+
+:root {
+  --ink: #0a0a0b;        /* fond noir profond */
+  --surface: #131316;    /* anthracite — cartes */
+  --surface-2: #1a1a1e;  /* anthracite élevé — champs, tuiles */
+  --line: rgba(255, 255, 255, 0.08);
+  --gold: #c8a24b;       /* doré discret */
+  --gold-soft: #e3c882;  /* doré clair — textes d'accent */
+  --text: #f4f4f5;
+  --muted: #9d9da4;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Animation d'entrée discrète, désactivée si réduction de mouvement */
+@keyframes vestora-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: vestora-rise 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
